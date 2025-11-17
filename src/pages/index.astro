@@ -1,16 +1,180 @@
 ---
-
+const studio = "Arcadia Cloud & AI";
+const contact = {
+  email: "realtylabsai@gmail.com",
+  phone: "+420 608 975 333",
+  city: "Ostrava & Zlín, Česká republika",
+};
+const phoneHref = contact.phone.replace(/\s+/g, "");
+// Pořadí a texty podle preferencí: Audit → AI/Agent Integrace → MVP Sprint → Front‑end Modernization
+const packages = [
+  { key: "audit", title: "AI/Cloud Audit", duration: "10 dní", price: "od 45 tis. Kč",
+    desc: "Rychlá identifikace příležitostí. 3–5 quick‑wins, demo automatizace a 90denní plán." },
+  { key: "agent", title: "AI/Agent Integrace", duration: "2–4 týdny", price: "od 35 tis. Kč",
+    desc: "Agentní automatizace a AI integrace do existujícího procesu. 1–2 integrace, měřitelné výsledky." },
+  { key: "mvp", title: "MVP Sprint", duration: "4 týdny", price: "od 120 tis. Kč",
+    desc: "Funkční MVP pro 1 klíčový proces (auth, DB, UI, nasazení). Od návrhu přes vývoj po pilot v provozu." },
+  { key: "fe", title: "Front‑end Modernization & Design System", duration: "10–15 dní", price: "od 60 tis. Kč",
+    desc: "Zrychlení a zjednodušení UI. Komponentová knihovna, jednotný styl a lepší zážitek." },
+];
 ---
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{studio} — Cloud & AI studio</title>
+    <meta name="description" content="Bezpečné cloudové a AI nástroje a agenty pro SME. Od auditu přes MVP po provoz s výsledky do 90 dní." />
+    <meta property="og:title" content={`${studio} — Cloud & AI studio, agentní automatizace pro byznys`} />
+    <meta property="og:description" content="Bezpečné cloudové a AI nástroje a agenty pro SME. Od auditu přes MVP po provoz s výsledky do 90 dní." />
+    <meta property="og:image" content="/hero.svg" />
+    <link rel="icon" href="/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+      :root { --bg:#0B1220; --fg:#E5E7EB; --muted:#94A3B8; --card:#111827; --accent:#60A5FA }
+      * { box-sizing:border-box }
+      body { margin:0; font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial; background:var(--bg); color:var(--fg); font-feature-settings: 'liga' on, 'calt' on; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+      .container { max-width:1080px; margin:0 auto; padding:24px }
+      header { display:flex; align-items:center; justify-content:space-between; gap:16px }
+      .hero { display:grid; grid-template-columns:1.1fr 1fr; gap:24px; align-items:center; padding:48px 0 }
+      h1 { font-size:42px; line-height:1.1; margin:0 0 12px }
+      p.lead { font-size:18px; color:var(--fg); opacity:.8; margin:26px 0 26px; line-height:1.5 }
+      .cta { display:flex; gap:12px; flex-wrap:wrap; margin-top:12px }
+      .btn { background:var(--accent); color:#0B1220; padding:12px 16px; border-radius:12px; text-decoration:none; font-weight:700 }
+      .btn.secondary { background:transparent; border:1px solid #334155; color:var(--fg) }
+      .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px }
+      .grid-3 { grid-template-columns:repeat(3,1fr) }
+      .card { background:var(--card); border:1px solid #1F2937; border-radius:16px; padding:16px }
+      .pill { display:inline-block; padding:4px 10px; border:1px solid #334155; border-radius:999px; font-size:12px; color:var(--muted) }
+      h2 { font-size:28px; margin:24px 0 12px }
+      ul { margin:0; padding-left:18px; color:var(--fg); opacity:.9; line-height:1.5 }
+      li { margin:4px 0; opacity: .7;}
+      footer { margin:48px 0 16px; color:var(--muted); text-align:center }
+      @media (max-width: 980px) { .hero { grid-template-columns:1fr } .grid, .grid-3 { grid-template-columns:1fr } }
+    </style>
+  </head>
+  <body style="background-image: url('public/Venus_with_a_fiery_glow.jpg'); background-blend-mode: normal; background-size: cover; background-position: left; background-repeat: no-repeat;">
+    <div class="container">
+      <header>
+        <div style="display:flex;align-items:center;gap:12px"><strong>{studio}</strong></div>
+        <div class="pill">{contact.city}</div>
+      </header>
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+      <section class="hero">
+        <div>
+          <h1>Rychle stavíme cloudové a AI nástroje, které šetří čas i náklady.</h1>
+          <p class="lead">Nejrychlejší cesta od nápadu k hodnotě: <strong>Audit → Integrace AI/agenta → MVP (→ Moderní UI) → Provoz</strong>. Dodáváme rychle, bezpečně a s jasnými metrikami úspěchu.</p>
+          <div class="cta">
+            <a class="btn" href={"mailto:" + contact.email}>Napsat zprávu</a>
+            <a class="btn secondary" href="#packages">Zobrazit balíčky</a>
+          </div>
+        </div>
+        <img src="/digital_marketing_w_2.jpg" alt="Hero" style="width:100%; border-radius:16px; border:1px solid #1F2937" />
+      </section>
+
+      <section id="services">
+        <h2>Co pro vás uděláme</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>AI/Cloud Audit</h3>
+            <p class="lead">Za 10 dní najdeme, kde má AI a automatizace největší přínos.</p>
+            <ul>
+              <li>Mapa procesů a 3–5 quick‑wins.</li>
+              <li>Krátké demo automatizace na vašich datech.</li>
+              <li>90denní plán s odhadovanou návratností.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>AI/Agent Integrace</h3>
+            <p class="lead">Napojíme AI/chytré agenty do vašich systémů a zkrátíme dobu strávenou rutinou.</p>
+            <ul>
+              <li>1–2 integrace (ERP/CRM/e‑shop, e‑mail, kalendář).</li>
+              <li>Zpracování dokumentů, znalostní asistenti, chat podpory/obchodu.</li>
+              <li>Měřitelné výsledky: rychlost, úspory, spokojenost.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>MVP Sprint</h3>
+            <p class="lead">Za 4 týdny spustíme funkční MVP s jasnými metrikami.</p>
+            <ul>
+              <li>1 klíčový proces od návrhu po provoz.</li>
+              <li>Dvě demoverze, testy a dokumentace.</li>
+              <li>Předání kódu i know‑how vašemu týmu.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Front‑end Modernization & Design System</h3>
+            <p class="lead">Zpřehledníme a zrychlíme vaše rozhraní, aby se v něm lidem dobře pracovalo.</p>
+            <ul>
+              <li>Komponentová knihovna a jednotný vizuální styl.</li>
+              <li>Refaktor klíčových obrazovek s dopadem na byznys.</li>
+              <li>Přístupnost a výkon jako standard.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Interní systémy &amp; portály</h3>
+            <ul>
+              <li>Servisní/ticket portály, objednávky, sklady, schvalování.</li>
+              <li>Grafy a přehledy (OEE light), exporty a notifikace.</li>
+              <li>Integrace na ERP/CRM a single sign‑on.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="packages">
+        <h2>Balíčky</h2>
+        <div class="grid-3 grid">
+          {packages.map(p => (
+            <div class="card">
+              <div class="pill">{p.duration} • {p.price}</div>
+              <h3>{p.title}</h3>
+              <p class="lead" style="font-size:14px">{p.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="case" style="margin-top:24px">
+        <h2>Krátké příklady z praxe</h2>
+        <div class="grid-3 grid">
+          <div class="card">
+            <h3>Servisní agent (tisková technika)</h3>
+            <p class="lead" style="font-size:14px">E‑mail s fotografií displeje → rozpoznání chyby → založení ticketu → potvrzení zákazníkovi.</p>
+            <ul>
+              <li>−45 % ručního přepisu, −30 % času do první reakce.</li>
+              <li>Lepší přehled o vytížení techniků.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Dokumentový asistent</h3>
+            <p class="lead" style="font-size:14px">Rychlé odpovědi z interních směrnic a smluv se zdroji a citacemi.</p>
+            <ul>
+              <li>Zkrácení času na rešerše o spoustu hodin týdně.</li>
+              <li>Snížení chybovosti v odpovědích.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Sales helper</h3>
+            <p class="lead" style="font-size:14px">Předvyplněné podklady k nabídce a připomínky follow‑upů.</p>
+            <ul>
+              <li>Vyšší konverze leadů a rychlejší reakce.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" style="margin-top:24px">
+        <h2>Další krok</h2>
+        <p class="lead">Napište pár vět o tom, kde vás dnes nejvíc bolí bota. Ozveme se s návrhem rychlého postupu.</p>
+        <div class="cta">
+          <a class="btn" href={"mailto:" + contact.email}>{contact.email}</a>
+          <a class="btn secondary" href={"tel:" + phoneHref}>{contact.phone}</a>
+        </div>
+      </section>
+
+      <footer>© {new Date().getFullYear()} {studio} • {contact.city}</footer>
+    </div>
+  </body>
 </html>
